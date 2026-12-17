@@ -1,8 +1,10 @@
 {
-  "name": "porfolio",
+  "name": "portfolio",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./src/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./src/output.css --minify",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["index.html"],
+  darkMode: "class",
+  content: ["index.html", "./src/js/**/*.js"],
   theme: {
     container: {
       center: true,
