@@ -9,13 +9,16 @@ module.exports = {
     },
     extend: {
       colors: {
-        // primary: "#DC5F00",
-        primary: "#F73859",
-        // dark: "#373A40",
-        dark: "#283149",
-        accent: "#DBEDF3",
-        // secondary: "#686D76",
-        secondary: "#404B69",
+        primary: "#FF4D00",
+        asphalt: "#111214",
+        steel: "#1A1D21",
+        concrete: "#F4F4F0",
+        ink: "#141413",
+        muted: "#71717A",
+      },
+      fontFamily: {
+        sans: ['"Space Grotesk"', "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
       },
       screens: {
         "2xl": "1320px",

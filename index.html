@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Muhammad Jaja Royana — Programmer & Web Developer specializing in business process analysis and scalable web applications."
+      content="Muhammad Jaja Royana — Software Developer (Backend & Full-Stack) specializing in Go (Golang), PHP, REST API/gRPC, relational databases, and Linux systems."
     />
-    <title>Muhammad Jaja Royana — Web Developer Portfolio</title>
-    <link href="src/output.css" rel="stylesheet" />
+    <title>JAJA ROYANA // Software Developer Portfolio</title>
+    <link href="src/output.css?v=3" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script
@@ -20,68 +20,42 @@
       crossorigin="anonymous"
     ></script>
     <script>
-      if (
-        localStorage.getItem("theme") === "dark" ||
-        (!localStorage.getItem("theme") &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches)
-      ) {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
         document.documentElement.classList.add("dark");
       }
     </script>
   </head>
 
-  <body class="bg-white text-dark dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
-    <!-- Start Navbar Section -->
+  <body
+    class="bg-concrete text-ink dark:bg-asphalt dark:text-zinc-100 antialiased selection:bg-primary selection:text-white transition-colors duration-200"
+  >
+    <!-- Start Navbar -->
     <header
-      class="bg-transparent absolute top-0 left-0 w-full flex items-center z-50 transition-all duration-300"
+      class="bg-transparent absolute top-0 left-0 w-full flex items-center z-50 transition-all duration-200"
     >
       <div class="container">
         <div class="flex items-center justify-between relative">
-          <div class="px-4">
+          <div class="px-2">
             <a
               href="#home"
-              class="font-bold text-lg text-primary block py-6 tracking-tight"
-              >Jaja Royana</a
+              class="font-mono font-bold text-sm sm:text-base tracking-wider uppercase py-5 inline-flex items-center gap-2 text-ink dark:text-zinc-100"
             >
+              <span class="w-2.5 h-2.5 bg-primary inline-block"></span>
+              JAJA_ROYANA<span class="text-primary">//DEV</span>
+            </a>
           </div>
-          <div class="flex items-center gap-3 px-4">
-            <!-- Dark Mode Toggle -->
+
+          <div class="flex items-center gap-3 px-2">
+            <!-- Theme Toggle -->
             <button
               id="theme-toggle"
               type="button"
-              aria-label="Toggle dark mode"
-              class="w-9 h-9 rounded-lg flex items-center justify-center border border-slate-300/40 dark:border-slate-600 text-primary hover:bg-primary hover:text-white hover:border-primary transition-colors duration-200 lg:order-last"
+              aria-label="Toggle color theme"
+              class="font-mono text-xs uppercase tracking-wider px-3 py-2 border border-zinc-400 dark:border-zinc-700 text-ink dark:text-zinc-200 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors lg:order-last"
             >
-              <svg
-                id="theme-toggle-sun"
-                class="hidden w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-                ></path>
-              </svg>
-              <svg
-                id="theme-toggle-moon"
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-                ></path>
-              </svg>
+              <span id="theme-label">LIGHT</span>
             </button>
 
             <button
@@ -90,57 +64,51 @@
               type="button"
               aria-label="Toggle navigation menu"
               aria-expanded="false"
-              class="block lg:hidden p-1"
+              class="block lg:hidden p-2 border border-zinc-400 dark:border-zinc-700"
             >
-              <span
-                class="hamburger-line transition duration-300 ease-in-out origin-top-left"
-              ></span>
-              <span
-                class="hamburger-line transition duration-300 ease-in-out"
-              ></span>
-              <span
-                class="hamburger-line transition duration-300 ease-in-out origin-bottom-left"
-              ></span>
+              <span class="hamburger-line transition duration-200"></span>
+              <span class="hamburger-line transition duration-200"></span>
+              <span class="hamburger-line transition duration-200"></span>
             </button>
 
             <nav
               id="nav-menu"
-              class="hidden absolute py-4 bg-white dark:bg-slate-800 shadow-xl rounded-xl max-w-[250px] w-full right-4 top-full lg:block lg:static lg:bg-transparent lg:dark:bg-transparent lg:max-w-full lg:rounded-none lg:shadow-none lg:py-0"
+              class="hidden absolute py-4 px-2 bg-concrete dark:bg-steel border border-zinc-300 dark:border-zinc-700 max-w-[260px] w-full right-2 top-full lg:block lg:static lg:bg-transparent lg:dark:bg-transparent lg:border-0 lg:max-w-full lg:py-0"
             >
-              <ul class="block lg:flex lg:items-center">
-                <li class="group">
+              <ul class="block lg:flex lg:items-center lg:gap-1">
+                <li>
                   <a
-                    class="nav-link text-base font-medium text-dark dark:text-slate-200 lg:text-white py-2.5 mx-6 flex group-hover:text-primary transition-colors"
+                    class="nav-link font-mono text-xs uppercase tracking-wider text-ink dark:text-zinc-200 py-2.5 px-4 flex hover:text-primary dark:hover:text-primary transition-colors"
                     href="#home"
-                    >Home</a
+                    ><span class="text-primary mr-1.5">01.</span>Home</a
                   >
                 </li>
-                <li class="group">
+                <li>
                   <a
-                    class="nav-link text-base font-medium text-dark dark:text-slate-200 lg:text-white py-2.5 mx-6 flex group-hover:text-primary transition-colors"
+                    class="nav-link font-mono text-xs uppercase tracking-wider text-ink dark:text-zinc-200 py-2.5 px-4 flex hover:text-primary dark:hover:text-primary transition-colors"
                     href="#about"
-                    >About Me</a
+                    ><span class="text-primary mr-1.5">02.</span>Specs</a
                   >
                 </li>
-                <li class="group">
+                <li>
                   <a
-                    class="nav-link text-base font-medium text-dark dark:text-slate-200 lg:text-white py-2.5 mx-6 flex group-hover:text-primary transition-colors"
+                    class="nav-link font-mono text-xs uppercase tracking-wider text-ink dark:text-zinc-200 py-2.5 px-4 flex hover:text-primary dark:hover:text-primary transition-colors"
                     href="#portfolio"
-                    >Portfolio</a
+                    ><span class="text-primary mr-1.5">03.</span>Work</a
                   >
                 </li>
-                <li class="group">
+                <li>
                   <a
-                    class="nav-link text-base font-medium text-dark dark:text-slate-200 lg:text-white py-2.5 mx-6 flex group-hover:text-primary transition-colors"
+                    class="nav-link font-mono text-xs uppercase tracking-wider text-ink dark:text-zinc-200 py-2.5 px-4 flex hover:text-primary dark:hover:text-primary transition-colors"
                     href="#client"
-                    >Clients</a
+                    ><span class="text-primary mr-1.5">04.</span>Clients</a
                   >
                 </li>
-                <li class="group">
+                <li>
                   <a
-                    class="nav-link text-base font-medium text-dark dark:text-slate-200 lg:text-white py-2.5 mx-6 flex group-hover:text-primary transition-colors"
+                    class="nav-link font-mono text-xs uppercase tracking-wider text-ink dark:text-zinc-200 py-2.5 px-4 flex hover:text-primary dark:hover:text-primary transition-colors"
                     href="#contact"
-                    >Contact</a
+                    ><span class="text-primary mr-1.5">05.</span>Contact</a
                   >
                 </li>
               </ul>
@@ -149,68 +117,123 @@
         </div>
       </div>
     </header>
-    <!-- End Navbar Section -->
+    <!-- End Navbar -->
 
-    <!-- Start Hero Section -->
-    <section id="home" class="pt-32 pb-16 lg:pb-0 bg-dark dark:bg-slate-950 overflow-hidden">
+    <!-- 01 // Start Hero Section -->
+    <section
+      id="home"
+      class="pt-28 pb-20 lg:pt-36 lg:pb-24 bg-grid-industrial border-b border-zinc-300 dark:border-zinc-800 overflow-hidden"
+    >
       <div class="container">
-        <div class="flex flex-wrap items-center">
-          <div class="w-full self-center px-4 lg:w-1/2 lg:pb-20">
-            <h1 class="text-base font-semibold text-primary md:text-xl">
-              Hello Everyone 👋, I am
-              <span
-                class="block font-bold text-white text-4xl mt-2 lg:text-5xl leading-tight"
-              >
-                Muhammad Jaja Royana
-              </span>
-            </h1>
-            <h2 class="text-accent/90 mt-3 text-lg lg:text-2xl font-medium">
-              Programmer &amp; <span class="font-bold text-white">Web Developer</span>
-            </h2>
-            <p
-              class="font-normal mt-4 mb-8 leading-relaxed text-base text-accent/80 max-w-lg"
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center px-2">
+          <div class="lg:col-span-7">
+            <div
+              class="inline-flex items-center gap-2.5 px-3 py-1.5 mb-6 border border-zinc-400 dark:border-zinc-700 bg-white/70 dark:bg-steel font-mono text-xs uppercase tracking-widest text-zinc-700 dark:text-zinc-300"
             >
-              I analyze business processes and build reliable, responsive, and
-              scalable web-based applications tailored to real-world needs.
+              <span class="w-2 h-2 bg-primary inline-block animate-pulse"></span>
+              Software Developer // Indonesia
+            </div>
+
+            <h1
+              class="font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.05] text-ink dark:text-white mb-4"
+            >
+              Muhammad<br />
+              Jaja Royana
+            </h1>
+
+            <p
+              class="font-mono text-sm sm:text-base uppercase tracking-wider text-primary font-semibold mb-6"
+            >
+              Backend &amp; Full-Stack Engineer — Go (Golang) / PHP
             </p>
+
+            <p
+              class="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl mb-8"
+            >
+              Software Developer with ~2 years of experience building web and
+              enterprise applications. Focused on backend architecture with Go
+              and PHP, REST API &amp; gRPC integration, relational databases,
+              and Linux server administration.
+            </p>
+
             <div class="flex flex-wrap gap-4">
               <a
                 href="#portfolio"
-                class="text-base font-semibold text-white bg-primary py-3 px-7 rounded-lg hover:shadow-lg hover:shadow-primary/30 hover:opacity-90 transition duration-300 ease-in-out"
+                class="font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold bg-primary text-white px-6 py-3.5 border border-primary hover:bg-transparent hover:text-primary transition-colors inline-flex items-center gap-2"
               >
-                My Portfolio
+                View Projects <span>&rarr;</span>
               </a>
               <a
                 href="#contact"
-                class="text-base font-semibold text-white border border-accent/40 py-3 px-7 rounded-lg hover:bg-white/10 transition duration-300 ease-in-out"
+                class="font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold border border-zinc-400 dark:border-zinc-600 text-ink dark:text-zinc-100 px-6 py-3.5 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors"
               >
                 Contact Me
               </a>
             </div>
+
+            <!-- Quick Metrics Bar -->
+            <div
+              class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-zinc-300 dark:border-zinc-800 max-w-xl"
+            >
+              <div>
+                <div class="font-mono text-2xl font-bold text-ink dark:text-white">
+                  2+ YRS
+                </div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  Enterprise Exp.
+                </div>
+              </div>
+              <div>
+                <div class="font-mono text-2xl font-bold text-ink dark:text-white">
+                  GO / PHP
+                </div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  Core Stack
+                </div>
+              </div>
+              <div>
+                <div class="font-mono text-2xl font-bold text-primary">
+                  RHCSA
+                </div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  Linux Trained
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="w-full self-end px-4 lg:w-1/2 mt-12 lg:mt-0">
-            <div class="relative flex justify-center items-end">
-              <img
-                src="src/img/jaja.png"
-                alt="Muhammad Jaja Royana"
-                class="max-w-xs sm:max-w-sm md:max-w-md mx-auto z-10 relative"
-              />
-              <span
-                class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-6 pointer-events-none"
-                aria-hidden="true"
+
+          <!-- Technical Portrait Frame -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div
+              class="relative w-full max-w-sm border border-zinc-400 dark:border-zinc-700 bg-zinc-200/60 dark:bg-steel p-4"
+            >
+              <!-- Corner Industrial Marks -->
+              <span class="absolute -top-1.5 -left-1.5 w-3 h-3 border-t-2 border-l-2 border-primary"></span>
+              <span class="absolute -top-1.5 -right-1.5 w-3 h-3 border-t-2 border-r-2 border-primary"></span>
+              <span class="absolute -bottom-1.5 -left-1.5 w-3 h-3 border-b-2 border-l-2 border-primary"></span>
+              <span class="absolute -bottom-1.5 -right-1.5 w-3 h-3 border-b-2 border-r-2 border-primary"></span>
+
+              <div
+                class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted pb-3 mb-3 border-b border-zinc-300 dark:border-zinc-700"
               >
-                <svg
-                  class="w-[320px] h-[320px] sm:w-[400px] sm:h-[400px]"
-                  viewBox="0 0 200 200"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fill="#2b395e"
-                    d="M22.6,-40.7C31.4,-34,42.2,-32.3,45.8,-26.3C49.5,-20.4,46,-10.2,45.5,-0.3C44.9,9.6,47.4,19.2,44.1,25.7C40.8,32.3,31.8,35.9,23.5,34C15.2,32.1,7.6,24.8,0.4,24.1C-6.7,23.4,-13.5,29.2,-27.5,34.4C-41.6,39.6,-63,44.1,-73.1,38.3C-83.3,32.5,-82.3,16.2,-75.4,3.9C-68.6,-8.3,-56,-16.7,-49.2,-28.4C-42.4,-40.1,-41.5,-55.2,-34.3,-62.8C-27.1,-70.4,-13.5,-70.4,-3.3,-64.7C6.9,-58.9,13.8,-47.3,22.6,-40.7Z"
-                    transform="translate(100 100) scale(1.2)"
-                  />
-                </svg>
-              </span>
+                <span>UNIT // 01</span>
+                <span class="text-primary">SYS.ONLINE</span>
+              </div>
+
+              <div class="bg-grid-industrial border border-zinc-300 dark:border-zinc-700 overflow-hidden pt-4">
+                <img
+                  src="src/img/jaja.png"
+                  alt="Muhammad Jaja Royana"
+                  class="w-full max-w-[300px] mx-auto block object-contain"
+                />
+              </div>
+
+              <div
+                class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-muted pt-3 mt-3 border-t border-zinc-300 dark:border-zinc-700"
+              >
+                <span>BACKEND / FULLSTACK</span>
+                <span>IDN</span>
+              </div>
             </div>
           </div>
         </div>
@@ -218,215 +241,280 @@
     </section>
     <!-- End Hero Section -->
 
-    <!-- Start About Me -->
-    <section id="about" class="py-24 lg:py-32 bg-white dark:bg-slate-900">
-      <div class="container">
-        <div class="flex flex-wrap">
-          <div class="w-full px-4 md:px-10 mb-12 lg:mb-0 lg:w-7/12">
-            <h4 class="font-bold uppercase text-primary text-sm tracking-wider mb-2">
-              About Me
-            </h4>
-            <h2 class="font-bold text-dark dark:text-white text-3xl mb-4 max-w-md">
-              Let's get to know each other better
-            </h2>
-            <p class="font-normal text-base text-secondary dark:text-slate-300 leading-relaxed mb-8">
-              I am a web developer experienced in designing and building
-              interactive, responsive, and user-friendly web applications. With
-              a strong background in both backend systems and frontend
-              interfaces, I enjoy turning complex business workflows into clean,
-              maintainable digital solutions.
-            </p>
+    <!-- 02 // Start About, Experience, Credentials & Technical Stack -->
+    <section
+      id="about"
+      class="py-20 lg:py-24 border-b border-zinc-300 dark:border-zinc-800"
+    >
+      <div class="container px-2">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">
+            02 // PROFILE &amp; SPECIFICATIONS
+          </p>
+          <h2 class="font-bold text-3xl sm:text-4xl uppercase tracking-tight text-ink dark:text-white">
+            Experience, Credentials &amp; Stack
+          </h2>
+        </div>
 
-            <h3 class="font-semibold text-dark dark:text-white text-xl mb-2">
-              Technical Skills
-            </h3>
-            <p class="font-normal text-sm text-secondary dark:text-slate-400 mb-5">
-              Technologies and tools I use to build web applications:
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-laravel text-primary text-lg"></i> Laravel
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-php text-indigo-500 text-lg"></i> PHP
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-node-js text-emerald-500 text-lg"></i> Node.js
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-golang text-sky-500 text-lg"></i> Go
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-js text-amber-400 text-lg"></i> JavaScript
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-html5 text-orange-500 text-lg"></i> HTML5
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-css3-alt text-blue-500 text-lg"></i> CSS3
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-solid fa-wind text-cyan-500 text-lg"></i> Tailwind CSS
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-bootstrap text-purple-500 text-lg"></i> Bootstrap
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-solid fa-database text-slate-500 dark:text-slate-400 text-lg"></i> MySQL
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-git-alt text-orange-600 text-lg"></i> Git
-              </span>
-              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-dark dark:text-slate-200 text-sm font-medium border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-linux text-slate-700 dark:text-slate-300 text-lg"></i> Linux
-              </span>
+        <!-- Experience & Education Grid -->
+        <div
+          class="grid grid-cols-1 lg:grid-cols-3 border border-zinc-300 dark:border-zinc-800 mb-12"
+        >
+          <!-- Work Experience -->
+          <div
+            class="p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-steel/60"
+          >
+            <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+              [01] Work Experience
             </div>
+            <h3 class="font-bold text-xl text-ink dark:text-white mb-1">
+              Software Developer
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-4">
+              Telkomsigma &bull; &plusmn; 2 Years
+            </p>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              Developing and enhancing enterprise web applications and backend
+              services using Go (Golang) and PHP, integrating REST APIs and
+              gRPC, managing relational databases, and supporting Linux server
+              operations.
+            </p>
           </div>
 
-          <div class="w-full px-4 md:px-10 lg:w-5/12">
-            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-              <h3 class="font-semibold text-dark dark:text-white text-2xl mb-3">
-                Let's Connect
-              </h3>
-              <p class="font-normal text-base text-secondary dark:text-slate-300 mb-6 leading-relaxed">
-                Interested in collaborating, discussing a project, or just
-                saying hello? Feel free to connect with me on GitHub or
-                LinkedIn.
-              </p>
-              <div class="flex items-center gap-3">
-                <!-- GitHub -->
-                <a
-                  aria-label="GitHub Profile"
-                  class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-primary hover:border-primary hover:text-white transition-colors duration-200"
-                  href="https://github.com/jajaroyana505"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    width="20"
-                    role="img"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="fill-current"
-                  >
-                    <title>GitHub</title>
-                    <path
-                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-                    />
-                  </svg>
-                </a>
+          <!-- Education -->
+          <div
+            class="p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-steel/60"
+          >
+            <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+              [02] Education
+            </div>
+            <h3 class="font-bold text-xl text-ink dark:text-white mb-1">
+              Information Systems
+            </h3>
+            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-4">
+              Universitas Bina Sarana Informatika
+            </p>
+            <div
+              class="inline-block font-mono text-xs uppercase px-2.5 py-1 border border-primary/50 text-primary mb-3"
+            >
+              GPA: 3.95 / 4.00
+            </div>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              Vocational &amp; undergraduate background in Information Systems
+              and software engineering fundamentals (Karawang, Indonesia).
+            </p>
+          </div>
 
-                <!-- LinkedIn -->
-                <a
-                  aria-label="LinkedIn Profile"
-                  class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-primary hover:border-primary hover:text-white transition-colors duration-200"
-                  href="https://www.linkedin.com/in/muhammad-jaja-royana-119144227"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    width="20"
-                    role="img"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="fill-current"
-                  >
-                    <title>LinkedIn</title>
-                    <path
-                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-                    />
-                  </svg>
-                </a>
+          <!-- Certifications & Training -->
+          <div class="p-6 sm:p-8 bg-white/60 dark:bg-steel/60">
+            <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+              [03] Certifications &amp; Training
+            </div>
+            <ul class="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-primary font-bold">&gt;</span>
+                <span>Web Developer &amp; Programmer Professional Certification</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-primary font-bold">&gt;</span>
+                <span>MySQL Database Certification</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-mono text-primary font-bold">&gt;</span>
+                <span>Red Hat System Administrator (RHCSA) — RH124 &amp; RH134 Training</span>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-                <!-- Email -->
-                <a
-                  aria-label="Send Email"
-                  class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-primary hover:border-primary hover:text-white transition-colors duration-200"
-                  href="mailto:muhammadjajaroyana4@gmail.com"
-                >
-                  <i class="fa-solid fa-envelope"></i>
-                </a>
+        <!-- Technical Stack Matrix -->
+        <div class="border border-zinc-300 dark:border-zinc-800 bg-white/60 dark:bg-steel/40 p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-zinc-300 dark:border-zinc-800">
+            <h3 class="font-mono text-sm uppercase tracking-wider font-bold text-ink dark:text-white">
+              TECHNICAL_STACK // MATRIX
+            </h3>
+            <span class="font-mono text-xs text-muted">BACKEND &bull; API &bull; DATABASE &bull; INFRA</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+                Languages &amp; Core
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Go (Golang)</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">PHP</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">JavaScript</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Node.js</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">SQL</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+                Frameworks &amp; UI
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Gin</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">GORM</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Laravel</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">CodeIgniter</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Tailwind CSS</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Bootstrap</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+                APIs &amp; Databases
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">REST API</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">gRPC</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">gRPC-Gateway</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">PostgreSQL</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">MySQL</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Oracle</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="font-mono text-xs uppercase tracking-wider text-primary mb-3">
+                Infra &amp; Tooling
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Linux (Ubuntu/RHEL)</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Docker</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Redis</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">MQTT</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Git</span>
+                <span class="font-mono text-xs px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-concrete dark:bg-asphalt">Postman</span>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- End About Me -->
+    <!-- End About Section -->
 
-    <!-- Start Portfolio -->
-    <section id="portfolio" class="py-24 lg:py-32 bg-slate-50 dark:bg-slate-800/50">
-      <div class="container">
-        <div class="w-full px-4">
-          <div class="max-w-xl mx-auto text-center mb-14">
-            <h4 class="text-sm uppercase font-bold text-primary tracking-wider mb-2">
-              Portfolio
-            </h4>
-            <h2 class="font-bold text-dark dark:text-white text-3xl mb-3">
-              Latest Projects
-            </h2>
-            <p class="font-normal text-base text-secondary dark:text-slate-300">
-              A selection of web applications and websites I have built.
-            </p>
-          </div>
+    <!-- 03 // Start Portfolio Section -->
+    <section
+      id="portfolio"
+      class="py-20 lg:py-24 bg-grid-industrial border-b border-zinc-300 dark:border-zinc-800"
+    >
+      <div class="container px-2">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">
+            03 // SELECTED WORK
+          </p>
+          <h2 class="font-bold text-3xl sm:text-4xl uppercase tracking-tight text-ink dark:text-white mb-3">
+            Enterprise &amp; Web Projects
+          </h2>
+          <p class="text-base text-zinc-700 dark:text-zinc-300 max-w-2xl">
+            Production enterprise systems and public web applications delivered
+            across backend services and full-stack interfaces.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto px-4">
-          <!-- Project 1: Gordenpurwakarta.com -->
-          <article class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-700 overflow-hidden flex flex-col transition-all duration-300">
-            <div class="aspect-video overflow-hidden bg-slate-200 dark:bg-slate-700">
-              <img
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                src="src/img/ahmad-gorden.png"
-                alt="Gordenpurwakarta.com website preview"
-              />
-            </div>
-            <div class="p-6 flex flex-col flex-1">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary">Laravel</span>
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-secondary dark:text-slate-300">Dynamic Catalog</span>
+        <!-- Enterprise & Backend Projects (No Screenshots) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          <!-- PRJ-01 -->
+          <article class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel p-6 flex flex-col justify-between hover:border-primary dark:hover:border-primary transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-4">
+                <span class="text-primary font-bold">PRJ-01</span>
+                <span class="text-muted uppercase">Telkom Group</span>
               </div>
-              <h3 class="font-bold text-xl text-dark dark:text-white mb-2">
-                <a
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="https://gordenpurwakarta.com/"
-                  class="hover:text-primary transition-colors"
-                >
-                  Gordenpurwakarta.com
-                </a>
+              <h3 class="font-bold text-lg text-ink dark:text-white mb-2">
+                Manage Development Task &amp; Communication Channel Apps
               </h3>
-              <p class="font-normal text-sm text-secondary dark:text-slate-300 leading-relaxed mb-5 flex-1">
-                Official website for a leading curtain store in Purwakarta,
-                equipped with a dynamic product catalog so store owners can
-                easily manage their listings.
+              <p class="font-mono text-xs uppercase text-muted mb-4">
+                Role: Full-Stack Developer
               </p>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://gordenpurwakarta.com/"
-                class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                Visit Website <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-              </a>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5">
+                Developed and enhanced task management and communication channel
+                applications for Group Business Operation (Telkom Group),
+                implementing frontend and backend features, service integrations,
+                and application data management.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-200 dark:border-zinc-700 font-mono text-[11px]">
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Full-Stack</span>
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">REST API</span>
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Enterprise</span>
             </div>
           </article>
 
-          <!-- Project 2: Web App SIPERA -->
-          <article class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-700 overflow-hidden flex flex-col transition-all duration-300">
-            <div class="aspect-video overflow-hidden bg-slate-200 dark:bg-slate-700">
+          <!-- PRJ-02 -->
+          <article class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel p-6 flex flex-col justify-between hover:border-primary dark:hover:border-primary transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-4">
+                <span class="text-primary font-bold">PRJ-02</span>
+                <span class="text-muted uppercase">Telkom Group</span>
+              </div>
+              <h3 class="font-bold text-lg text-ink dark:text-white mb-2">
+                Enhancement ACI Super Apps
+              </h3>
+              <p class="font-mono text-xs uppercase text-muted mb-4">
+                Role: Backend Developer &amp; Data Engineer
+              </p>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5">
+                Enhanced backend services for Assessment Center Indonesia (ACI),
+                supporting API development, data processing and integration, and
+                functional improvements aligned with business requirements.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-200 dark:border-zinc-700 font-mono text-[11px]">
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Backend</span>
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Data Engineering</span>
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">API</span>
+            </div>
+          </article>
+
+          <!-- PRJ-03 -->
+          <article class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel p-6 flex flex-col justify-between hover:border-primary dark:hover:border-primary transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-4">
+                <span class="text-primary font-bold">PRJ-03</span>
+                <span class="text-muted uppercase">Backend System</span>
+              </div>
+              <h3 class="font-bold text-lg text-ink dark:text-white mb-2">
+                POB Management System
+              </h3>
+              <p class="font-mono text-xs uppercase text-muted mb-4">
+                Role: Backend Developer (Go / Golang)
+              </p>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5">
+                Built backend services for Personnel on Board (POB) management
+                using Go (Golang), focusing on reliable API endpoints, clean
+                data handling, and relational database persistence.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-200 dark:border-zinc-700 font-mono text-[11px]">
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Go (Golang)</span>
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Backend</span>
+              <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">SQL</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Visual Web Portfolio Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- PRJ-04: SIPERA -->
+          <article class="group border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel flex flex-col hover:border-primary dark:hover:border-primary transition-colors">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-200 dark:border-zinc-700 font-mono text-xs">
+              <span class="text-primary font-bold">PRJ-04 // WEB APP</span>
+              <span class="text-muted">FULL-STACK</span>
+            </div>
+            <div class="aspect-video overflow-hidden bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
               <img
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
                 src="src/img/sipera.png"
                 alt="Web App SIPERA preview"
               />
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary">Web App</span>
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-secondary dark:text-slate-300">QR Code</span>
-              </div>
-              <h3 class="font-bold text-xl text-dark dark:text-white mb-2">
+              <h3 class="font-bold text-xl text-ink dark:text-white mb-2">
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
@@ -436,65 +524,124 @@
                   Web App SIPERA
                 </a>
               </h3>
-              <p class="font-normal text-sm text-secondary dark:text-slate-300 leading-relaxed mb-5 flex-1">
-                SIPERA (Sistem Informasi Pemilihan Raya) is a web-based election
-                application featuring QR-Code scanning integrated directly with
-                student E-KTM cards.
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5 flex-1">
+                SIPERA (Sistem Informasi Pemilihan Raya) — a web-based election
+                platform equipped with QR-Code scanning integrated directly
+                with student E-KTM cards.
               </p>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://pemira.himasi.cloud/"
-                class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                Visit Website <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-              </a>
+              <div class="flex items-center justify-between pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">PHP</span>
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">QR Code</span>
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">MySQL</span>
+                </div>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://pemira.himasi.cloud/"
+                  class="font-mono text-xs uppercase font-semibold text-primary hover:underline"
+                >
+                  Visit [&nearr;]
+                </a>
+              </div>
             </div>
           </article>
 
-          <!-- Project 3: Web App SIPEDES -->
-          <article class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-700 overflow-hidden flex flex-col transition-all duration-300">
-            <div class="aspect-video overflow-hidden bg-slate-200 dark:bg-slate-700">
+          <!-- PRJ-05: Gordenpurwakarta.com -->
+          <article class="group border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel flex flex-col hover:border-primary dark:hover:border-primary transition-colors">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-200 dark:border-zinc-700 font-mono text-xs">
+              <span class="text-primary font-bold">PRJ-05 // E-CATALOG</span>
+              <span class="text-muted">WEB DEV</span>
+            </div>
+            <div class="aspect-video overflow-hidden bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
               <img
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
+                src="src/img/ahmad-gorden.png"
+                alt="Gordenpurwakarta.com website preview"
+              />
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-xl text-ink dark:text-white mb-2">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://gordenpurwakarta.com/"
+                  class="hover:text-primary transition-colors"
+                >
+                  Gordenpurwakarta.com
+                </a>
+              </h3>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5 flex-1">
+                Commercial website for a curtain store in Purwakarta, featuring
+                a dynamic product catalog for independent store inventory
+                management.
+              </p>
+              <div class="flex items-center justify-between pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Laravel</span>
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Dynamic Catalog</span>
+                </div>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://gordenpurwakarta.com/"
+                  class="font-mono text-xs uppercase font-semibold text-primary hover:underline"
+                >
+                  Visit [&nearr;]
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRJ-06: SIPEDES -->
+          <article class="group border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel flex flex-col hover:border-primary dark:hover:border-primary transition-colors">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-200 dark:border-zinc-700 font-mono text-xs">
+              <span class="text-primary font-bold">PRJ-06 // PUBLIC SERVICE</span>
+              <span class="text-muted">INTERNAL</span>
+            </div>
+            <div class="aspect-video overflow-hidden bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
+              <img
+                class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
                 src="src/img/sipedes.jpg"
                 alt="Web App SIPEDES preview"
               />
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary">PHP</span>
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-secondary dark:text-slate-300">Public Service</span>
-              </div>
-              <h3 class="font-bold text-xl text-dark dark:text-white mb-2">
+              <h3 class="font-bold text-xl text-ink dark:text-white mb-2">
                 Web App SIPEDES
               </h3>
-              <p class="font-normal text-sm text-secondary dark:text-slate-300 leading-relaxed mb-5 flex-1">
-                SIPEDES (Sistem Informasi Pelayanan Desa) is a village
-                administration web app supporting online letter requests,
-                submission history tracking, and downloadable documents.
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5 flex-1">
+                SIPEDES (Sistem Informasi Pelayanan Desa) — village
+                administration application supporting online letter requests,
+                submission history, and document downloads.
               </p>
-              <span class="inline-flex items-center gap-2 text-xs font-medium text-slate-400">
-                <i class="fa-solid fa-lock"></i> Internal Deployment
-              </span>
+              <div class="flex items-center justify-between pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">PHP</span>
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">MySQL</span>
+                </div>
+                <span class="font-mono text-xs uppercase text-muted">
+                  [INTERNAL]
+                </span>
+              </div>
             </div>
           </article>
 
-          <!-- Project 4: Daifukyuu Web Store -->
-          <article class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-700 overflow-hidden flex flex-col transition-all duration-300">
-            <div class="aspect-video overflow-hidden bg-dark p-4">
+          <!-- PRJ-07: Daifukyuu Web Store -->
+          <article class="group border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel flex flex-col hover:border-primary dark:hover:border-primary transition-colors">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-zinc-200 dark:border-zinc-700 font-mono text-xs">
+              <span class="text-primary font-bold">PRJ-07 // STOREFRONT</span>
+              <span class="text-muted">FRONTEND</span>
+            </div>
+            <div class="aspect-video overflow-hidden bg-asphalt p-4 border-b border-zinc-200 dark:border-zinc-700">
               <img
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                class="w-full h-full object-contain grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
                 src="src/img/daifukyu.png"
                 alt="Daifukyuu Web Store preview"
               />
             </div>
             <div class="p-6 flex flex-col flex-1">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary">Bootstrap</span>
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-secondary dark:text-slate-300">Static Storefront</span>
-              </div>
-              <h3 class="font-bold text-xl text-dark dark:text-white mb-2">
+              <h3 class="font-bold text-xl text-ink dark:text-white mb-2">
                 <a
                   target="_blank"
                   rel="noopener noreferrer"
@@ -504,230 +651,181 @@
                   Daifukyuu Web Store
                 </a>
               </h3>
-              <p class="font-normal text-sm text-secondary dark:text-slate-300 leading-relaxed mb-5 flex-1">
-                A responsive static e-commerce storefront built with the
-                Bootstrap CSS framework and custom UI enhancements.
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-5 flex-1">
+                Responsive static storefront built with Bootstrap CSS and custom
+                UI components.
               </p>
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://daifukyuu.github.io/"
-                class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                Visit Website <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 5: Furniture Store Landing Page -->
-          <article class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-xl border border-slate-200/80 dark:border-slate-700 overflow-hidden flex flex-col md:col-span-2 md:max-w-lg md:mx-auto w-full transition-all duration-300">
-            <div class="aspect-video overflow-hidden bg-dark p-4">
-              <img
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                src="src/img/furniture.png"
-                alt="Furniture Store Landing Page preview"
-              />
-            </div>
-            <div class="p-6 flex flex-col flex-1">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-primary/10 text-primary">HTML &amp; CSS</span>
-                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-secondary dark:text-slate-300">JavaScript</span>
+              <div class="flex items-center justify-between pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">Bootstrap</span>
+                  <span class="px-2 py-0.5 border border-zinc-300 dark:border-zinc-600">JavaScript</span>
+                </div>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://daifukyuu.github.io/"
+                  class="font-mono text-xs uppercase font-semibold text-primary hover:underline"
+                >
+                  Visit [&nearr;]
+                </a>
               </div>
-              <h3 class="font-bold text-xl text-dark dark:text-white mb-2">
-                Furniture Store Landing Page
-              </h3>
-              <p class="font-normal text-sm text-secondary dark:text-slate-300 leading-relaxed flex-1">
-                A responsive static landing page crafted using semantic HTML,
-                vanilla CSS, and JavaScript.
-              </p>
             </div>
           </article>
         </div>
       </div>
     </section>
-    <!-- End Portfolio -->
+    <!-- End Portfolio Section -->
 
-    <!-- Start Client Section -->
-    <section id="client" class="py-20 bg-dark dark:bg-slate-950">
-      <div class="container">
-        <div class="w-full px-4">
-          <div class="max-w-xl mx-auto text-center mb-14">
-            <h4 class="text-sm uppercase font-bold text-primary tracking-wider mb-2">
-              Clients
-            </h4>
-            <h2 class="font-bold text-white text-3xl mb-3">
-              Trusted Collaborations
-            </h2>
-            <p class="font-normal text-base text-accent/80">
-              Organizations and businesses I have collaborated with.
-            </p>
-          </div>
+    <!-- 04 // Start Clients Section -->
+    <section
+      id="client"
+      class="py-20 border-b border-zinc-300 dark:border-zinc-800"
+    >
+      <div class="container px-2">
+        <div class="mb-10">
+          <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">
+            04 // COLLABORATIONS
+          </p>
+          <h2 class="font-bold text-2xl sm:text-3xl uppercase tracking-tight text-ink dark:text-white">
+            Clients &amp; Organizations
+          </h2>
         </div>
-        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 px-4">
-          <div class="w-28 sm:w-36 opacity-80 hover:opacity-100 transition-opacity">
-            <img src="src/img/client-logo/logo-votosis.png" alt="Votosis logo" class="w-full h-auto object-contain" />
+
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border border-zinc-300 dark:border-zinc-800 bg-steel"
+        >
+          <div class="p-6 flex items-center justify-center border-b sm:border-b-0 border-r border-zinc-700/70 opacity-80 hover:opacity-100 transition-opacity">
+            <img src="src/img/client-logo/logo-votosis.png" alt="Votosis logo" class="max-h-14 w-auto object-contain" />
           </div>
-          <div class="w-28 sm:w-36 opacity-80 hover:opacity-100 transition-opacity">
-            <img src="src/img/client-logo/daifukyuu-logo.png" alt="Daifukyuu logo" class="w-full h-auto object-contain" />
+          <div class="p-6 flex items-center justify-center border-b sm:border-b-0 lg:border-r border-zinc-700/70 opacity-80 hover:opacity-100 transition-opacity">
+            <img src="src/img/client-logo/daifukyuu-logo.png" alt="Daifukyuu logo" class="max-h-14 w-auto object-contain" />
           </div>
-          <div class="w-28 sm:w-36 opacity-80 hover:opacity-100 transition-opacity">
-            <img src="src/img/client-logo/ahmad-gorden-logo.png" alt="Ahmad Gorden logo" class="w-full h-auto object-contain" />
+          <div class="p-6 flex items-center justify-center border-b lg:border-b-0 border-r border-zinc-700/70 opacity-80 hover:opacity-100 transition-opacity">
+            <img src="src/img/client-logo/ahmad-gorden-logo.png" alt="Ahmad Gorden logo" class="max-h-14 w-auto object-contain" />
           </div>
-          <div class="w-28 sm:w-36 opacity-80 hover:opacity-100 transition-opacity">
-            <img src="src/img/client-logo/sipera-logo.png" alt="SIPERA logo" class="w-full h-auto object-contain" />
+          <div class="p-6 flex items-center justify-center border-r border-zinc-700/70 opacity-80 hover:opacity-100 transition-opacity">
+            <img src="src/img/client-logo/sipera-logo.png" alt="SIPERA logo" class="max-h-14 w-auto object-contain" />
           </div>
-          <div class="w-28 sm:w-36 opacity-80 hover:opacity-100 transition-opacity">
-            <img src="src/img/client-logo/mj-project-logo.png" alt="MJ Project logo" class="w-full h-auto object-contain" />
+          <div class="p-6 flex items-center justify-center col-span-2 sm:col-span-1 opacity-80 hover:opacity-100 transition-opacity">
+            <img src="src/img/client-logo/mj-project-logo.png" alt="MJ Project logo" class="max-h-14 w-auto object-contain" />
           </div>
         </div>
       </div>
     </section>
-    <!-- End Client Section -->
+    <!-- End Clients Section -->
 
-    <!-- Start Contact Section -->
-    <section id="contact" class="py-24 lg:py-28 bg-white dark:bg-slate-900">
-      <div class="container">
-        <div class="max-w-xl mx-auto text-center mb-14 px-4">
-          <h4 class="text-sm uppercase font-bold text-primary tracking-wider mb-2">
-            Contact
-          </h4>
-          <h2 class="font-bold text-dark dark:text-white text-3xl mb-3">
-            Let's Work Together
+    <!-- 05 // Start Contact Section (Non-PDP) -->
+    <section
+      id="contact"
+      class="py-20 lg:py-24 bg-grid-industrial border-b border-zinc-300 dark:border-zinc-800"
+    >
+      <div class="container px-2">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-primary mb-2">
+            05 // CHANNELS
+          </p>
+          <h2 class="font-bold text-3xl sm:text-4xl uppercase tracking-tight text-ink dark:text-white mb-3">
+            Initiate Contact
           </h2>
-          <p class="font-normal text-base text-secondary dark:text-slate-300">
-            Have a project in mind or want to discuss an opportunity? Reach out
-            directly via email or WhatsApp.
+          <p class="text-base text-zinc-700 dark:text-zinc-300 max-w-xl">
+            Available for backend engineering, full-stack web development, and
+            technical collaboration.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto px-4">
-          <!-- Email Card -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-steel">
+          <!-- Email -->
           <a
             href="mailto:muhammadjajaroyana4@gmail.com"
-            class="group p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-all duration-200 flex flex-col items-center text-center"
+            class="group p-6 sm:p-8 border-b md:border-b-0 md:border-r border-zinc-300 dark:border-zinc-700 hover:bg-primary/5 transition-colors flex flex-col justify-between"
           >
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
-              <i class="fa-solid fa-envelope"></i>
+            <div>
+              <div class="font-mono text-xs uppercase text-primary mb-3">
+                [01] Email
+              </div>
+              <h3 class="font-bold text-lg text-ink dark:text-white break-all mb-2">
+                muhammadjajaroyana4@gmail.com
+              </h3>
             </div>
-            <h3 class="font-bold text-dark dark:text-white text-lg mb-1">Email</h3>
-            <p class="text-sm text-secondary dark:text-slate-300 break-all mb-3">
-              muhammadjajaroyana4@gmail.com
-            </p>
-            <span class="text-xs font-semibold text-primary group-hover:underline">
-              Send an Email &rarr;
+            <span class="font-mono text-xs uppercase text-muted group-hover:text-primary mt-4 inline-block">
+              Send Message &rarr;
             </span>
           </a>
 
-          <!-- WhatsApp Card -->
+          <!-- LinkedIn -->
           <a
-            href="https://wa.me/6281389931321"
+            href="https://www.linkedin.com/in/muhammad-jaja-royana-119144227"
             target="_blank"
             rel="noopener noreferrer"
-            class="group p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-all duration-200 flex flex-col items-center text-center"
+            class="group p-6 sm:p-8 border-b md:border-b-0 md:border-r border-zinc-300 dark:border-zinc-700 hover:bg-primary/5 transition-colors flex flex-col justify-between"
           >
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors">
-              <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <div class="font-mono text-xs uppercase text-primary mb-3">
+                [02] LinkedIn
+              </div>
+              <h3 class="font-bold text-lg text-ink dark:text-white mb-2">
+                Muhammad Jaja Royana
+              </h3>
             </div>
-            <h3 class="font-bold text-dark dark:text-white text-lg mb-1">WhatsApp</h3>
-            <p class="text-sm text-secondary dark:text-slate-300 mb-3">
-              (+62) 813-8993-1321
-            </p>
-            <span class="text-xs font-semibold text-primary group-hover:underline">
-              Chat on WhatsApp &rarr;
+            <span class="font-mono text-xs uppercase text-muted group-hover:text-primary mt-4 inline-block">
+              Open Profile [&nearr;]
             </span>
           </a>
 
-          <!-- Location Card -->
-          <div
-            class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center"
+          <!-- GitHub -->
+          <a
+            href="https://github.com/jajaroyana505"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-6 sm:p-8 hover:bg-primary/5 transition-colors flex flex-col justify-between"
           >
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl mb-4">
-              <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <div class="font-mono text-xs uppercase text-primary mb-3">
+                [03] GitHub
+              </div>
+              <h3 class="font-bold text-lg text-ink dark:text-white mb-2">
+                github.com/jajaroyana505
+              </h3>
             </div>
-            <h3 class="font-bold text-dark dark:text-white text-lg mb-1">Location</h3>
-            <p class="text-sm text-secondary dark:text-slate-300">
-              Pabuaran, Subang, West Java 41262, Indonesia
-            </p>
-          </div>
+            <span class="font-mono text-xs uppercase text-muted group-hover:text-primary mt-4 inline-block">
+              View Repositories [&nearr;]
+            </span>
+          </a>
         </div>
       </div>
     </section>
     <!-- End Contact Section -->
 
     <!-- Start Footer -->
-    <footer id="footer" class="w-full pt-16 bg-dark dark:bg-slate-950 text-slate-300">
-      <div class="container pb-12">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 px-4">
+    <footer class="bg-white dark:bg-asphalt text-zinc-700 dark:text-zinc-400">
+      <div class="container px-2 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h5 class="font-bold text-lg mb-4 text-white">Contact</h5>
-            <ul class="space-y-3 text-sm">
-              <li>
-                <a
-                  class="hover:text-primary transition-colors inline-flex items-center gap-2"
-                  href="mailto:muhammadjajaroyana4@gmail.com"
-                >
-                  <i class="fa-solid fa-envelope text-primary"></i>
-                  muhammadjajaroyana4@gmail.com
-                </a>
-              </li>
-              <li>
-                <a
-                  class="hover:text-primary transition-colors inline-flex items-center gap-2"
-                  href="https://wa.me/6281389931321"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i class="fa-solid fa-phone text-primary"></i>
-                  (+62) 813-8993-1321
-                </a>
-              </li>
-              <li class="inline-flex items-start gap-2">
-                <i class="fa-solid fa-location-dot text-primary mt-1"></i>
-                <span>Pabuaran, Subang, West Java 41262</span>
-              </li>
-            </ul>
+            <div class="font-mono font-bold text-sm uppercase tracking-wider text-ink dark:text-white mb-3">
+              JAJA_ROYANA<span class="text-primary">//DEV</span>
+            </div>
+            <p class="text-sm leading-relaxed">
+              Backend &amp; Full-Stack Software Developer based in Indonesia.
+            </p>
           </div>
 
           <div>
-            <h5 class="font-bold text-lg mb-4 text-white">Projects</h5>
-            <ul class="space-y-2.5 text-sm">
+            <h5 class="font-mono text-xs uppercase tracking-wider text-ink dark:text-white mb-3">
+              Live Links
+            </h5>
+            <ul class="space-y-2 font-mono text-xs">
               <li>
-                <a
-                  class="hover:text-primary transition-colors"
-                  href="https://gordenpurwakarta.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a class="hover:text-primary transition-colors" href="https://pemira.himasi.cloud" target="_blank" rel="noopener noreferrer">
+                  pemira.himasi.cloud
+                </a>
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="https://gordenpurwakarta.com" target="_blank" rel="noopener noreferrer">
                   gordenpurwakarta.com
                 </a>
               </li>
               <li>
-                <a
-                  class="hover:text-primary transition-colors"
-                  href="https://pemira.himasi.cloud"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  pemira.himasi.cloud (SIPERA)
-                </a>
-              </li>
-              <li>
-                <a
-                  class="hover:text-primary transition-colors"
-                  href="https://mjproject.my.id"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  mjproject.my.id
-                </a>
-              </li>
-              <li>
-                <a
-                  class="hover:text-primary transition-colors"
-                  href="https://daifukyuu.github.io"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a class="hover:text-primary transition-colors" href="https://daifukyuu.github.io" target="_blank" rel="noopener noreferrer">
                   daifukyuu.github.io
                 </a>
               </li>
@@ -735,36 +833,26 @@
           </div>
 
           <div>
-            <h5 class="font-bold text-lg mb-4 text-white">Navigation</h5>
-            <ul class="space-y-2.5 text-sm">
-              <li>
-                <a class="hover:text-primary transition-colors" href="#home">Home</a>
-              </li>
-              <li>
-                <a class="hover:text-primary transition-colors" href="#about">About Me</a>
-              </li>
-              <li>
-                <a class="hover:text-primary transition-colors" href="#portfolio">Portfolio</a>
-              </li>
-              <li>
-                <a class="hover:text-primary transition-colors" href="#client">Clients</a>
-              </li>
-              <li>
-                <a class="hover:text-primary transition-colors" href="#contact">Contact</a>
-              </li>
+            <h5 class="font-mono text-xs uppercase tracking-wider text-ink dark:text-white mb-3">
+              Navigation
+            </h5>
+            <ul class="space-y-2 font-mono text-xs uppercase">
+              <li><a class="hover:text-primary transition-colors" href="#home">01. Home</a></li>
+              <li><a class="hover:text-primary transition-colors" href="#about">02. Specs</a></li>
+              <li><a class="hover:text-primary transition-colors" href="#portfolio">03. Work</a></li>
+              <li><a class="hover:text-primary transition-colors" href="#client">04. Clients</a></li>
+              <li><a class="hover:text-primary transition-colors" href="#contact">05. Contact</a></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="bg-secondary dark:bg-slate-900 text-accent py-6 text-center border-t border-white/10">
-        <p class="text-sm font-light">
-          Created by <strong class="font-semibold text-white">Muhammad Jaja Royana</strong>
-        </p>
+      <div class="border-t border-zinc-300 dark:border-zinc-800 py-5 text-center font-mono text-xs uppercase tracking-wider text-muted">
+        &copy; Muhammad Jaja Royana // Industrial Portfolio
       </div>
     </footer>
     <!-- End Footer -->
 
-    <script src="src/js/script.js"></script>
+    <script src="src/js/script.js?v=3"></script>
   </body>
 </html>

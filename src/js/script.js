@@ -3,20 +3,12 @@ const navLinks = document.querySelectorAll(".nav-link");
 const hamburger = document.querySelector("#hamburger");
 const navMenu = document.querySelector("#nav-menu");
 const themeToggle = document.querySelector("#theme-toggle");
-const sunIcon = document.querySelector("#theme-toggle-sun");
-const moonIcon = document.querySelector("#theme-toggle-moon");
+const themeLabel = document.querySelector("#theme-label");
 
 function updateNavbarState() {
   if (!header) return;
   const isScrolled = window.scrollY > 10;
-
-  if (isScrolled) {
-    header.classList.add("navbar-fixed");
-    navLinks.forEach((link) => link.classList.remove("lg:text-white"));
-  } else {
-    header.classList.remove("navbar-fixed");
-    navLinks.forEach((link) => link.classList.add("lg:text-white"));
-  }
+  header.classList.toggle("navbar-fixed", isScrolled);
 }
 
 window.addEventListener("scroll", updateNavbarState, { passive: true });
@@ -48,19 +40,18 @@ if (hamburger && navMenu) {
   });
 }
 
-function syncThemeIcons() {
-  if (!sunIcon || !moonIcon) return;
+function syncThemeLabel() {
+  if (!themeLabel) return;
   const isDark = document.documentElement.classList.contains("dark");
-  sunIcon.classList.toggle("hidden", !isDark);
-  moonIcon.classList.toggle("hidden", isDark);
+  themeLabel.textContent = isDark ? "LIGHT" : "DARK";
 }
 
-syncThemeIcons();
+syncThemeLabel();
 
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     const isDark = document.documentElement.classList.toggle("dark");
     localStorage.setItem("theme", isDark ? "dark" : "light");
-    syncThemeIcons();
+    syncThemeLabel();
   });
 }
